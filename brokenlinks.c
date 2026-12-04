@@ -80,19 +80,24 @@ void walk(char* path)
             
             if(stat(fullpath, &st) == -1)
             {
-                broken++;
-                if(verbose)
+                if (errno == ENOENT || errno == ENOTDIR)
                 {
-                    char target_link[4096];
-                    int n = readlink(fullpath, target_link, sizeof(target_link) - 1);
-
-                    if((n >= 0) && (n < sizeof(target_link) - 1))
+                    broken++;
+                    if(verbose)
                     {
-                        target_link[n] = '\0';
-
-                        printf("%s -> %s [broken]\n", fullpath, target_link);
+                        char target_link[4096];
+                        int n = readlink(fullpath, target_link, sizeof(target_link) - 1);
+    
+                        if((n >= 0) && (n < sizeof(target_link) - 1))
+                        {
+                            target_link[n] = '\0';
+    
+                            printf("%s -> %s [broken]\n", fullpath, target_link);
+                        }
                     }
                 }
+                else
+                    perror(fullpath);
             }
         }
 
