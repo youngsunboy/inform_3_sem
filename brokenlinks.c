@@ -1,4 +1,5 @@
 /*
+Зачетная задача A1
 int links = 0;
 int broken = 0;
 int files = 0;
